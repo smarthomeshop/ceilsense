@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-basic-wifi/ceilsense-esp32s3.ota.bin",
-        "md5": "e415be2b8edf700cdcdad0fc1e594197"
+        "md5": "60a6386fa89d0d3bb8c00aa0690b2547"
       },
       "parts": [
         {
