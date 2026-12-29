@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Basic Ethernet Cloud",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-basic-eth-cloud/ceilsense-esp32s3.ota.bin",
-        "md5": "47ddc42671c78b622414c15e26a71edc"
+        "md5": "caffae61ab5ad1ae4291fd7279f3695f"
       },
       "parts": [
         {

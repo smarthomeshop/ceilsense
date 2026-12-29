@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Complete WiFi LD2450 Cloud",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-complete-wifi-ld2450-cloud/ceilsense-esp32s3.ota.bin",
-        "md5": "08efc8ab8afcc27ca3e24b57c1e81358"
+        "md5": "635cd7522f5d6a45188552a2c4911ce8"
       },
       "parts": [
         {

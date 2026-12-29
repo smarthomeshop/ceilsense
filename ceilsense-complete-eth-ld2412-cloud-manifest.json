@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Complete Ethernet LD2412 Cloud",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-complete-eth-ld2412-cloud/ceilsense-esp32s3.ota.bin",
-        "md5": "11479e0129225a46af9c4b5ebfb2d72b"
+        "md5": "f0d1083545653fabea286e5f3cde8ebd"
       },
       "parts": [
         {

@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Basic WiFi LD2450",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-basic-wifi-ld2450/ceilsense-esp32s3.ota.bin",
-        "md5": "700ce15b217995b9bea55a24efac5ea7"
+        "md5": "def213e3758c9e0332a58dcdf9f8b20c"
       },
       "parts": [
         {

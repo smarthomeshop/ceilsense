@@ -2,7 +2,7 @@
   "chipFamily": "ESP32-S3",
   "ota": {
     "path": "ceilsense-esp32s3.ota.bin",
-    "md5": "8bd9dbfcd36c0a017bd612dc4511e257"
+    "md5": "ece9682fe1b3a051d8843229d8e8b7e8"
   },
   "parts": [
     {

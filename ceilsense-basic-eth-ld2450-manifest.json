@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Basic Ethernet LD2450",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-basic-eth-ld2450/ceilsense-esp32s3.ota.bin",
-        "md5": "cce4e52f9c807da7a216653a6d1ed264"
+        "md5": "9d1140936714110463e39e418c6c68fc"
       },
       "parts": [
         {

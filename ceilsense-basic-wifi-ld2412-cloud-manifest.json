@@ -1,6 +1,6 @@
 {
   "name": "CeilSense Basic WiFi LD2412 Cloud",
-  "version": "1.43",
+  "version": "1.44",
   "home_assistant_domain": "esphome",
   "new_install_skip_erase": false,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "ota": {
         "path": "ceilsense-basic-wifi-ld2412-cloud/ceilsense-esp32s3.ota.bin",
-        "md5": "43e24944a08b7ac72271162e35859c70"
+        "md5": "8b786643b2f93820e0110727b9363e1a"
       },
       "parts": [
         {
