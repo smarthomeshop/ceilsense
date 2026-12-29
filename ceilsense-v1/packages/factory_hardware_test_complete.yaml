@@ -2,10 +2,13 @@ esphome:
   on_boot:
     - priority: 580
       then:
-        - delay: 3s
+        - wait_until:
+            condition:
+              lambda: return id(scd41_sensor).measurement_started();
+            timeout: 10s
         - if:
             condition:
-              lambda: return !id(scd41_sensor).is_failed();
+              lambda: return id(scd41_sensor).measurement_started();
             then:
               - lambda: |-
                   ESP_LOGI("shs_test", "SHS_TEST/1 {\"type\":\"test\",\"id\":\"scd41\",\"status\":\"pass\",\"detail\":\"Sensor communication initialized\"}");

@@ -1,0 +1,56 @@
+# Include from SCD41 profiles only. Resolve beside this file on a clean import.
+external_components:
+  - source:
+      type: local
+      path: ../../components
+    components: [shs_scd41]
+
+switch:
+  - platform: template
+    name: "CO2 Automatic Self-Calibration"
+    id: co2_asc_switch
+    entity_category: config
+    optimistic: true
+    restore_mode: ${asc_restore}
+
+number:
+  - platform: template
+    name: "CO2 ASC Target"
+    id: co2_asc_target
+    entity_category: config
+    icon: mdi:molecule-co2
+    unit_of_measurement: "ppm"
+    min_value: 400
+    max_value: 600
+    initial_value: 400
+    step: 1
+    mode: box
+    restore_value: true
+    optimistic: true
+    update_interval: never
+  - platform: template
+    name: "CO2 Calibration Reference"
+    id: co2_calibration_reference
+    entity_category: config
+    icon: mdi:molecule-co2
+    unit_of_measurement: "ppm"
+    min_value: 400
+    max_value: 2000
+    initial_value: ${initial_reference}
+    step: 1
+    mode: box
+    restore_value: true
+    optimistic: true
+    update_interval: never
+
+text_sensor:
+  - platform: template
+    name: "CO2 ASC Status"
+    id: co2_asc_status
+    entity_category: diagnostic
+    update_interval: never
+  - platform: template
+    name: "CO2 Manual Calibration Status"
+    id: co2_frc_status
+    entity_category: diagnostic
+    update_interval: never

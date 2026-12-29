@@ -8,6 +8,15 @@ This changelog starts on 2026-04-15. Earlier firmware versions existed before th
 
 - Add customer-facing firmware notes here before merging a PR.
 
+## [CeilSense V1 1.44] - 2026-12-29
+
+- CeilSense V1 Complete now remembers the automatic CO₂ calibration setting, the automatic target and the manual reference. Automatic calibration stays off by default. The automatic target starts at 400 ppm and the manual reference at 426 ppm.
+- Home Assistant shows whether the sensor confirmed the setting. Changing automatic calibration briefly pauses measurement. If the sensor resets, the firmware restores its settings and pressure compensation.
+- The manual calibration button requires more than three minutes of stable readings between 400 and 5,000 ppm. Check the reference against a known CO₂ concentration before pressing it. If communication fails, the device reports that the result is uncertain and does not repeat the calibration command.
+- Basic profiles have no CO₂ controls. The normal downloads omit automatic factory diagnostics and keep the manual LED test.
+
+If you maintain custom SCD41 YAML, see the [migration notes](https://github.com/smarthomeshop/ceilsense/blob/ceilsense-v1-1.44/components/shs_scd41/README.md).
+
 ## [CeilSense V1 1.43] - 2026-10-17
 
 

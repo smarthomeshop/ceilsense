@@ -1,3 +1,10 @@
+packages:
+  co2_controls: !include
+    file: ../../components/shs_scd41/controls.yaml
+    vars:
+      initial_reference: 426
+      asc_restore: "${'RESTORE_DEFAULT_ON' if scd4x_asc | string | lower in ['true', 'yes', 'on', '1'] else 'RESTORE_DEFAULT_OFF'}"
+
 substitutions:
   scd4x_i2c_id: "bus_a"
   scd4x_address: 0x62
@@ -7,7 +14,7 @@ substitutions:
   scd4x_temperature_offset: 10.0
 
 sensor:
-  - platform: scd4x
+  - platform: shs_scd41
     id: scd41_sensor
     i2c_id: ${scd4x_i2c_id}
     address: ${scd4x_address}
@@ -28,7 +35,11 @@ sensor:
             return x + id(scd4x_humidity_offset).state;
     measurement_mode: ${scd4x_measurement_mode}
     update_interval: ${scd4x_update_interval}
-    automatic_self_calibration: ${scd4x_asc}
+    asc_switch: co2_asc_switch
+    asc_target: co2_asc_target
+    reference: co2_calibration_reference
+    asc_status: co2_asc_status
+    frc_status: co2_frc_status
     temperature_offset: ${scd4x_temperature_offset}  # Default offset for ESP temperature compensation
     ambient_pressure_compensation_source: bmp_pressure
 
@@ -74,7 +85,9 @@ esphome:
               lambda: |-
                 return id(scd41_co2).has_state() && id(scd41_temperature).has_state() && id(scd41_humidity).has_state() &&
                        !isnan(id(scd41_co2).state) && !isnan(id(scd41_temperature).state) && !isnan(id(scd41_humidity).state);
-            timeout: 60s
+            # Allow one extra low-power cycle if an ASC edit interrupts startup.
+            # wait_until still completes as soon as all three values are valid.
+            timeout: 90s
         - if:
             condition:
               lambda: |-
@@ -93,6 +106,4 @@ button:
     icon: mdi:tune
     on_press:
       then:
-        - scd4x.perform_forced_calibration:
-            id: scd41_sensor
-            value: 426
+        - lambda: id(scd41_sensor).calibrate();
